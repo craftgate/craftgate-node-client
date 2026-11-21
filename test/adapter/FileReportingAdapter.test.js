@@ -20,7 +20,7 @@ const reply = {
 
 async function createFromTemplate(request) {
   let body;
-  const scope = nock('http://localhost:8000')
+  const scope = nock(baseUrl)
     .post('/file-reporting/v1/report-templates/7/reports', b => {
       body = b;
       return true;
@@ -69,4 +69,29 @@ test('should keep filters in insertion order', async t => {
     ],
     fileFormats: ['CSV']
   });
+});
+
+test('should download report bytes with file type', async t => {
+  const bytes = Buffer.from('id,amount\n1,10\n');
+  const scope = nock(baseUrl)
+    .get('/file-reporting/v1/reports/5/download')
+    .query({fileType: 'CSV'})
+    .reply(200, bytes, {'Content-Type': 'application/octet-stream'});
+
+  const result = await fileReportingAdapter.downloadReport({fileType: Craftgate.Model.ReportFileType.CSV}, 5);
+
+  scope.done();
+  t.is(Buffer.from(result).toString(), 'id,amount\n1,10\n');
+});
+
+test('should send XLSX file type when downloading report', async t => {
+  const scope = nock(baseUrl)
+    .get('/file-reporting/v1/reports/6/download')
+    .query({fileType: 'XLSX'})
+    .reply(200, Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+
+  const result = await fileReportingAdapter.downloadReport({fileType: Craftgate.Model.ReportFileType.XLSX}, 6);
+
+  scope.done();
+  t.deepEqual([...Buffer.from(result)], [0x50, 0x4b, 0x03, 0x04]);
 });

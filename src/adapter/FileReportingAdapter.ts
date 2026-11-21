@@ -35,4 +35,8 @@ export default class FileReportingAdapter extends BaseAdapter {
   async retrieveReport(request: RetrieveReportRequest, reportId: number): Promise<ArrayBuffer> {
     return this._client.get<ArrayBuffer>('/file-reporting/v1/reports/' + reportId, request, {responseType: 'arraybuffer'});
   }
+
+  async downloadReport(request: RetrieveReportRequest, reportId: number): Promise<ArrayBuffer> {
+    return this._client.get<ArrayBuffer>('/file-reporting/v1/reports/' + reportId + '/download', request, {responseType: 'arraybuffer'});
+  }
 }
