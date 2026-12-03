@@ -1033,6 +1033,28 @@ test('should verify 3ds callback hash with all information', async t => {
   t.is(isVerified, true)
 });
 
+test('should not verify 3ds callback with invalid or missing hash', async t => {
+  const threeDSecureCallbackKey = "6UkASNuafM2TdannfMacixxjMaN5ycTJ";
+  const validHash = "768d4e056a9720e7355294b359fe597929dbb363315b543325f1c52612d55edc";
+  const paramsWithHash = hash => {
+    const params = new Map();
+    if (hash !== undefined) {
+      params["hash"] = hash;
+    }
+    params["paymentId"] = "415449";
+    params["conversationId"] = "d1811bb0-25a2-40c7-ba71-c8b605259611";
+    params["status"] = "SUCCESS";
+    params["completeStatus"] = "WAITING";
+    return params;
+  };
+
+  for (const hash of ["768d4e056a9720e7355294b359fe597929dbb363315b543325f1c52612d55edd", "", validHash.substring(1), validHash + "0", undefined]) {
+    t.false(await paymentAdapter.is3DSecureCallbackVerified(threeDSecureCallbackKey, paramsWithHash(hash)), String(hash));
+  }
+  t.false(await paymentAdapter.is3DSecureCallbackVerified(null, paramsWithHash(validHash)));
+  t.false(await paymentAdapter.is3DSecureCallbackVerified(threeDSecureCallbackKey, null));
+});
+
 test('should init checkout card verify', async t => {
   const scope = nock('http://localhost:8000')
     .post('/payment/v1/checkout-card-verify/init')

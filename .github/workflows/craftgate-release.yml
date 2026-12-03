@@ -28,10 +28,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Ensure branch context
+      - name: Ensure master branch
         run: |
-          if [[ "${GITHUB_REF}" != refs/heads/* ]]; then
-            echo "::error::Release workflow must run against a branch ref."
+          if [[ "${GITHUB_REF}" != "refs/heads/master" ]]; then
+            echo "::error::Release workflow must run against the master branch, got '${GITHUB_REF}'."
             exit 1
           fi
 

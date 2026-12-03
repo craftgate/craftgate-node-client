@@ -44,6 +44,25 @@ export function calculateWebhookSignature(key, hashString): string {
 }
 
 /**
+ * Compares two strings in constant time with respect to the expected value, so the comparison does not reveal how many
+ * leading characters match. crypto.timingSafeEqual is not used because it is missing on the oldest supported Node versions.
+ *
+ * @param expected the trusted value whose length drives the loop
+ * @param actual the untrusted value
+ */
+export function constantTimeEquals(expected: string, actual: string): boolean {
+  if (typeof expected !== 'string' || typeof actual !== 'string') {
+    return false;
+  }
+
+  let diff = expected.length ^ actual.length;
+  for (let i = 0; i < expected.length; i++) {
+    diff |= expected.charCodeAt(i) ^ actual.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/**
  * Creates an absolute URL by combining a base URL with a relative part, preventing duplicate slashes from being produced.
  *
  * @param baseUrl the base URL

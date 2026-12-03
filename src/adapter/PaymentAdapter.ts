@@ -1,5 +1,5 @@
 import {ClientCreationOptions, requestScopedConfig} from '../lib/HttpClient';
-import {calculateHash} from '../lib/utils';
+import {calculateHash, constantTimeEquals} from '../lib/utils';
 
 import ApplePayMerchantSessionCreateRequest from '../request/ApplePayMerchantSessionCreateRequest';
 import ApproveBnplPaymentRequest from '../request/ApproveBnplPaymentRequest';
@@ -264,6 +264,10 @@ export default class PaymentAdapter extends BaseAdapter {
   }
 
   async is3DSecureCallbackVerified(threeDSecureCallbackKey: string, params: Map<string, string>): Promise<boolean> {
+    if (!threeDSecureCallbackKey || !params || typeof params['hash'] !== 'string') {
+      return false;
+    }
+
     const hash = params['hash'];
     const hashString: string = [
       threeDSecureCallbackKey,
@@ -276,6 +280,7 @@ export default class PaymentAdapter extends BaseAdapter {
     ].join('###');
 
     const hashed = calculateHash(hashString);
-    return hash == hashed;
+    // Constant time comparison so the hash cannot be guessed by measuring response times.
+    return constantTimeEquals(hashed, hash);
   }
 }
