@@ -28,10 +28,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Ensure branch context
+      - name: Ensure master branch
         run: |
-          if [[ "${GITHUB_REF}" != refs/heads/* ]]; then
-            echo "::error::Release workflow must run against a branch ref."
+          if [[ "${GITHUB_REF}" != "refs/heads/master" ]]; then
+            echo "::error::Release workflow must run against the master branch, got '${GITHUB_REF}'."
             exit 1
           fi
 
@@ -107,7 +107,7 @@ jobs:
         run: npm publish ./*.tgz --provenance --access public
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: ${{ env.TAG }}
           name: v${{ env.VERSION }}
