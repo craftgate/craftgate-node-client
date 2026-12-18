@@ -20,7 +20,6 @@ enum PaymentProvider {
   Paypal = 'PAYPAL',
   Klarna = 'KLARNA',
   Afterpay = 'AFTERPAY',
-  Hepsipay = 'HEPSIPAY',
   Maslak = 'MASLAK',
   TomFinance = 'TOM_FINANCE',
   Alfabank = 'ALFABANK',

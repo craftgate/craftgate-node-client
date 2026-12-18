@@ -23,7 +23,6 @@ enum PaymentMethod {
   Bizum = 'BIZUM',
   PaycellDCB = 'PAYCELL_DCB',
   CecabankBizum = 'CECABANK_BIZUM',
-  Hepsipay = 'HEPSIPAY',
   GarantiPay = 'GARANTI_PAY',
   Juzdan = 'JUZDAN',
   YkbWorldPay = 'YKB_WORLD_PAY',
