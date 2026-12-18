@@ -40,5 +40,5 @@ const request = {
 };
 
 craftgate.payment().initBnplPayment(request)
-    .then(results => console.info('Compay BNPL init payment response (expect WAIT_FOR_WEBHOOK)', results))
+    .then(results => console.info('Compay BNPL init payment response (expect SHOW_HTML_CONTENT)', results))
     .catch(err => console.error('Failed to init Compay BNPL payment', err));
