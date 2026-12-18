@@ -22,7 +22,27 @@ enum PaymentMethod {
   MultinetNeoGift = 'MULTINET_NEO_GIFT',
   Bizum = 'BIZUM',
   PaycellDCB = 'PAYCELL_DCB',
-  CecabankBizum = 'CECABANK_BIZUM'
+  CecabankBizum = 'CECABANK_BIZUM',
+  Hepsipay = 'HEPSIPAY',
+  GarantiPay = 'GARANTI_PAY',
+  Juzdan = 'JUZDAN',
+  YkbWorldPay = 'YKB_WORLD_PAY',
+  YkbWorldPayShoppingLoan = 'YKB_WORLD_PAY_SHOPPING_LOAN',
+  Metropol = 'METROPOL',
+  IsPay = 'ISPAY',
+  IsbankIdeal = 'ISBANK_IDEAL',
+  Paymob = 'PAYMOB',
+  VodafoneDcb = 'VODAFONE_DCB',
+  Kaspi = 'KASPI',
+  PaylandsMbWay = 'PAYLANDS_MB_WAY',
+  PaylandsBizum = 'PAYLANDS_BIZUM',
+  Zip = 'ZIP',
+  KaracaFinans = 'KARACA_FINANS',
+  IWallet = 'IWALLET',
+  Papel = 'PAPEL',
+  IspayPosApm = 'ISPAY_POS_APM',
+  Payguru = 'PAYGURU',
+  BkmExpress = 'BKM_EXPRESS'
 }
 
 export default PaymentMethod;
