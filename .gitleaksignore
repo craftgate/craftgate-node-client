@@ -1,0 +1,3 @@
+# Findings that stay in the git history, one Gitleaks fingerprint per line.
+# Revoke the credential before adding it here: this file is public and says where it is.
+fb88b864031b80c43ad9ee117e739f9b5add8eff:.github/workflows/craftgate-build.yml:generic-api-key:14
