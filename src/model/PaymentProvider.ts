@@ -20,7 +20,6 @@ enum PaymentProvider {
   Paypal = 'PAYPAL',
   Klarna = 'KLARNA',
   Afterpay = 'AFTERPAY',
-  Hepsipay = 'HEPSIPAY',
   Maslak = 'MASLAK',
   TomFinance = 'TOM_FINANCE',
   Alfabank = 'ALFABANK',
@@ -39,7 +38,15 @@ enum PaymentProvider {
   Setcard = 'SETCARD',
   BkmExpress = 'BKM_EXPRESS',
   Papel = 'PAPEL',
-  Albaraka = 'ALBARAKA'
+  Albaraka = 'ALBARAKA',
+  Zip = 'ZIP',
+  KaracaFinans = 'KARACA_FINANS',
+  VodafoneDcb = 'VODAFONE_DCB',
+  Payguru = 'PAYGURU',
+  CompayBnpl = 'COMPAY_BNPL',
+  CecabankBizum = 'CECABANK_BIZUM',
+  PaylandsBizum = 'PAYLANDS_BIZUM',
+  IsbankIdeal = 'ISBANK_IDEAL'
 }
 
 export default PaymentProvider;

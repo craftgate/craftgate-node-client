@@ -37,7 +37,16 @@ enum ApmType {
   Papel = 'PAPEL',
   Paymob = 'PAYMOB',
   Albaraka = 'ALBARAKA',
-  Zip = 'ZIP'
+  Zip = 'ZIP',
+  KaracaFinans = 'KARACA_FINANS',
+  Payguru = 'PAYGURU',
+  CompayBnpl = 'COMPAY_BNPL',
+  CecabankBizum = 'CECABANK_BIZUM',
+  PaylandsBizum = 'PAYLANDS_BIZUM',
+  IsbankIdeal = 'ISBANK_IDEAL',
+  Alipay = 'ALIPAY',
+  ApplePay = 'APPLEPAY',
+  GooglePay = 'GOOGLEPAY'
 }
 
 export default ApmType;
