@@ -1,0 +1,46 @@
+# Gitleaks configuration, used by .github/workflows/secret-scan.yml.
+#
+# There is no blanket rule for samples/ and test/: a real key pasted into a
+# sample to try it out is the most likely leak in this repository. A real key is
+# never added here; it is revoked.
+
+[extend]
+useDefault = true
+
+# The default rules skip every value that contains "sandbox", and Craftgate sandbox
+# keys start with "sandbox-". This finds them wherever they are written.
+[[rules]]
+id = "craftgate-sandbox-key"
+description = "Craftgate sandbox API key or secret key"
+regex = '''\bsandbox-[A-Za-z0-9]{20,}'''
+keywords = ["sandbox-"]
+
+# These fields identify a stored card or a checkout, and are of no use without an
+# API key. Only these names, only as a UUID, and only in the samples and tests: an
+# apiKey or accessToken that happens to be a UUID is still reported.
+[[allowlists]]
+description = "Card and checkout tokens in the samples and tests"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = [
+    '''^samples/''',
+    '''^test/''',
+    '''^README\.md$''',
+]
+regexTarget = "match"
+regexes = [
+    '''(?:^|[^A-Za-z0-9_-])(?:token|callToken|bkmExpressPaymentToken|cardToken|providerCardToken|sourceCardToken|cardUserKey|sourceCardUserKey)\s*[:=,]\s*['"\x60]?[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}''',
+]
+
+[[allowlists]]
+description = "Sample values"
+regexes = [
+    # PaymentAdapter.test.js
+    '''^6UkASNuafM2TdannfMacixxjMaN5ycTJ$''',
+    # HookAdapter.test.js, VerifyWebhook.js
+    '''^Aoh7tReTybO6wOjBmOJFFsOR53SBojEp$''',
+    # HookAdapter.test.js
+    '''^0wRB5XqWJxwwPbn5Z9TcbHh8EGYFufSYTsRMB74N095=$''',
+    # Idempotency.test.js
+    '''^idempotency-key-1$''',
+]
